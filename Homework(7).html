@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Statistics Homework Report — Convergence &amp; Bayesian Inference</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #4b5563;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --border: #e5e7eb;
+      --formula-bg: #f8fafc;
+      --formula-border: #3b82f6;
+      --table-header: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 2rem 1rem;
+    }
+
+    header {
+      max-width: 960px;
+      margin: 0 auto 2rem auto;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      color: #ffffff;
+      padding: 2rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+
+    header h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      font-size: 1rem;
+      color: #cbd5e1;
+      margin-bottom: 1rem;
+    }
+
+    header a {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    header a:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2.25rem 2.5rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .exercise-badge {
+      display: inline-block;
+      background-color: #eff6ff;
+      color: var(--accent-dark);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+      margin-bottom: 1.25rem;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: #111827;
+      margin-top: 1.75rem;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--border);
+    }
+
+    h2:first-of-type {
+      margin-top: 0.5rem;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      color: #1e293b;
+      margin-top: 1.2rem;
+      margin-bottom: 0.45rem;
+    }
+
+    p {
+      margin-bottom: 1rem;
+      color: var(--text-main);
+    }
+
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 1.1rem;
+    }
+
+    li {
+      margin-bottom: 0.45rem;
+    }
+
+    .formula-box {
+      background-color: var(--formula-bg);
+      border-left: 4px solid var(--formula-border);
+      padding: 0.95rem 1.25rem;
+      margin: 1rem 0 1.25rem 0;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.93rem;
+      color: #0f172a;
+      border-radius: 0 8px 8px 0;
+      overflow-x: auto;
+    }
+
+    .hierarchy-box {
+      background-color: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #14532d;
+      padding: 1rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      text-align: center;
+      margin: 1rem 0 1.5rem 0;
+      font-size: 0.98rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.25rem 0 1.5rem 0;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.8rem 0.95rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: var(--table-header);
+      font-weight: 700;
+      color: #111827;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #fafafa;
+    }
+
+    .example-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+      margin: 1rem 0 1.5rem 0;
+    }
+
+    .example-box {
+      background-color: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+
+    .example-box h4 {
+      font-size: 1rem;
+      color: var(--accent-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 640px) {
+      header, .card {
+        padding: 1.5rem;
+      }
+      th, td {
+        padding: 0.6rem;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Statistics Homework Report</h1>
+    <p>Author: Burnea Andrei</p>
+    <a href="https://github.com/Halecu/Homework" rel="noopener noreferrer" target="_blank">
+      View on GitHub Repository
+    </a>
+  </header>
+
+  <div class="container">
+
+    <!-- PART 1: MODES OF CONVERGENCE -->
+    <div class="card">
+      <div class="exercise-badge">Part 1: Modes of Convergence in Probability Theory</div>
+
+      <h2>1. Fundamental Modes of Convergence</h2>
+      <p>
+        Unlike deterministic sequences of real numbers, a sequence of random variables <strong>{X<sub>n</sub>}<sub>n &ge; 1</sub></strong>
+        defined on a probability space (&Omega;, &#8497;, P) can approach a limiting random variable <strong>X</strong> in several
+        distinct ways. These modes differ in whether they constrain sample paths directly, bound probabilities of large deviations,
+        control average squared errors, or describe only the shape of probability distributions.
+      </p>
+
+      <ul>
+        <li>
+          <strong>Almost Sure Convergence (a.s. / Strong Convergence):</strong>
+          The sequence X<sub>n</sub>(&omega;) converges to X(&omega;) pointwise for every outcome &omega; &isin; &Omega;, except possibly
+          on a set of probability zero. It is a pathwise guarantee: once n is sufficiently large, the entire realized trajectory
+          stays permanently close to X.
+        </li>
+        <li>
+          <strong>Mean-Square Convergence (Quadratic Mean / L<sup>2</sup>):</strong>
+          The expected squared distance between X<sub>n</sub> and X vanishes as n &rarr; &infin;. Because it controls the second moment,
+          it penalizes extreme tail deviations heavily and requires finite second moments (E[X<sub>n</sub><sup>2</sup>] &lt; &infin;).
+        </li>
+        <li>
+          <strong>Convergence in Probability (Weak Convergence):</strong>
+          For any arbitrarily small tolerance &epsilon; &gt; 0, the probability that X<sub>n</sub> differs from X by more than &epsilon;
+          approaches zero as n &rarr; &infin;. Unlike a.s. convergence, isolated spikes exceeding &epsilon; may still occur infinitely often,
+          provided they become increasingly rare at any single large index n.
+        </li>
+        <li>
+          <strong>Convergence in Distribution (Weak Law / Convergence in Law):</strong>
+          The cumulative distribution functions F<sub>n</sub>(x) = P(X<sub>n</sub> &le; x) converge to the limiting CDF F(x) = P(X &le; x)
+          at every continuity point x of F. This is the weakest mode: X<sub>n</sub> and X do not even need to live on the same probability space,
+          as only their marginal distributions match asymptotically.
+        </li>
+      </ul>
+
+      <div class="formula-box">
+        Almost Sure (X<sub>n</sub> &rarr;<sup>a.s.</sup> X):   P( { &omega; &isin; &Omega; : lim<sub>n&rarr;&infin;</sub> X<sub>n</sub>(&omega;) = X(&omega;) } ) = 1<br />
+        Mean-Square (X<sub>n</sub> &rarr;<sup>L&sup2;</sup> X):   lim<sub>n&rarr;&infin;</sub> E[ (X<sub>n</sub> &minus; X)<sup>2</sup> ] = 0<br />
+        In Probability (X<sub>n</sub> &rarr;<sup>P</sup> X):   &forall; &epsilon; &gt; 0,  lim<sub>n&rarr;&infin;</sub> P( |X<sub>n</sub> &minus; X| &gt; &epsilon; ) = 0<br />
+        In Distribution (X<sub>n</sub> &rarr;<sup>d</sup> X):   lim<sub>n&rarr;&infin;</sub> F<sub>n</sub>(x) = F(x)  for all x where F is continuous
+      </div>
+
+      <h2>2. Comparison &amp; Implication Hierarchy</h2>
+      <p>
+        The four convergence modes obey a strict logical hierarchy. Both almost sure convergence and L<sup>2</sup> convergence imply
+        convergence in probability (via Markov's/Chebyshev's inequality for L<sup>2</sup>), and convergence in probability implies
+        convergence in distribution. However, the reverse implications fail without extra regularity conditions (such as uniform integrability
+        for P &rArr; L<sup>2</sup>, or convergence to a constant c for d &rArr; P).
+      </p>
+
+      <div class="hierarchy-box">
+        [ Almost Sure (a.s.) ]  &rArr;  [ In Probability (P) ]  &rArr;  [ In Distribution (d) ]<br />
+        [ Mean-Square (L&sup2;) ]  &rArr;  [ In Probability (P) ]  &nbsp;(Note: a.s. and L&sup2; do not imply one another in general)
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Convergence Mode</th>
+            <th>Mathematical Object</th>
+            <th>Moment Requirements</th>
+            <th>Key Theorems &amp; Statistical Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Almost Sure (a.s.)</strong></td>
+            <td>Individual sample paths X<sub>n</sub>(&omega;)</td>
+            <td>E[|X<sub>1</sub>|] &lt; &infin; (for SLLN)</td>
+            <td><strong>Strong Law of Large Numbers (SLLN):</strong> Guarantees empirical averages converge to &mu; with probability 1; justifies Monte Carlo simulation consistency.</td>
+          </tr>
+          <tr>
+            <td><strong>Mean-Square (L<sup>2</sup>)</strong></td>
+            <td>Expected squared error E[(X<sub>n</sub> &minus; X)<sup>2</sup>]</td>
+            <td>Finite variance (&sigma;<sup>2</sup> &lt; &infin;)</td>
+            <td><strong>Mean-Squared Error (MSE) Consistency:</strong> Shows that an estimator is consistent whenever both its Bias(&theta;&#770;<sub>n</sub>) &rarr; 0 and Var(&theta;&#770;<sub>n</sub>) &rarr; 0.</td>
+          </tr>
+          <tr>
+            <td><strong>In Probability (P)</strong></td>
+            <td>Tail probabilities P(|X<sub>n</sub> &minus; X| &gt; &epsilon;)</td>
+            <td>None strictly required (weakest SLLN/WLLN)</td>
+            <td><strong>Weak Law of Large Numbers (WLLN) &amp; Slutsky's Theorem:</strong> Defines weak consistency of estimators (&theta;&#770;<sub>n</sub> &rarr;<sup>P</sup> &theta;) and supports plug-in variance estimation.</td>
+          </tr>
+          <tr>
+            <td><strong>In Distribution (d)</strong></td>
+            <td>Cumulative Distribution Functions F<sub>n</sub>(x)</td>
+            <td>Finite &mu; and &sigma;<sup>2</sup> &gt; 0 (for standard CLT)</td>
+            <td><strong>Central Limit Theorem (CLT):</strong> Establishes asymptotic normality of standardized sums/estimators, enabling z-tests, t-tests, and confidence intervals.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Roles in the Law of Large Numbers (LLN) and Central Limit Theorem (CLT)</h2>
+      <p>
+        The <strong>LLN</strong> and <strong>CLT</strong> address two complementary questions about the sample mean
+        <strong>X&#772;<sub>n</sub> = (1/n) &Sigma;<sub>i=1</sub><sup>n</sup> X<sub>i</sub></strong> of i.i.d. random variables with mean &mu; and variance &sigma;<sup>2</sup>:
+      </p>
+      <ul>
+        <li>
+          <strong>Law of Large Numbers (Location / Consistency):</strong>
+          The LLN states that X&#772;<sub>n</sub> collapses onto the degenerate constant &mu;. The <strong>Weak LLN</strong> establishes
+          X&#772;<sub>n</sub> &rarr;<sup>P</sup> &mu; (proven cleanly via Chebyshev's inequality whenever &sigma;<sup>2</sup> &lt; &infin;, or via characteristic functions
+          when only E[|X<sub>1</sub>|] &lt; &infin;). The <strong>Strong LLN</strong> (Kolmogorov) strengthens this to X&#772;<sub>n</sub> &rarr;<sup>a.s.</sup> &mu;,
+          proving that almost every infinite sequence of observations stabilizes at &mu;.
+        </li>
+        <li>
+          <strong>Central Limit Theorem (Fluctuations / Asymptotic Shape):</strong>
+          Because X&#772;<sub>n</sub> &minus; &mu; &rarr;<sup>P</sup> 0, its limiting distribution is a degenerate point mass at zero. To inspect the
+          microscopic fluctuations around &mu;, we rescale the error by <strong>&radic;n</strong>. By the Lindeberg&ndash;L&eacute;vy CLT,
+          <strong>&radic;n (X&#772;<sub>n</sub> &minus; &mu;) &rarr;<sup>d</sup> N(0, &sigma;<sup>2</sup>)</strong>. Notice that this holds <em>only</em> in distribution:
+          &radic;n (X&#772;<sub>n</sub> &minus; &mu;) never settles down to a fixed number (it does not converge in P or a.s.), because it continues to
+          oscillate randomly according to a Normal bell curve as n grows.
+        </li>
+      </ul>
+
+      <div class="formula-box">
+        WLLN:  X&#772;<sub>n</sub> &rarr;<sup>P</sup> &mu;      |      SLLN:  X&#772;<sub>n</sub> &rarr;<sup>a.s.</sup> &mu;      |      CLT:  &radic;n (X&#772;<sub>n</sub> &minus; &mu;) / &sigma; &rarr;<sup>d</sup> N(0, 1)
+      </div>
+
+      <h2>4. Why &radic;n Appears: Variance Additivity &amp; Independence</h2>
+      <p>
+        The ubiquitous appearance of <strong>&radic;n</strong> (and the 1/&radic;n convergence rate) in probability and statistics is a direct
+        consequence of how variances combine across independent random variables:
+      </p>
+      <ol>
+        <li>
+          <strong>Additivity of Variance Under Independence:</strong>
+          For a sum S<sub>n</sub> = &Sigma;<sub>i=1</sub><sup>n</sup> X<sub>i</sub>, the general variance formula is
+          Var(S<sub>n</sub>) = &Sigma;<sub>i=1</sub><sup>n</sup> Var(X<sub>i</sub>) + 2 &Sigma;<sub>i &lt; j</sub> Cov(X<sub>i</sub>, X<sub>j</sub>).
+          When observations are <strong>independent</strong> (or uncorrelated), all covariance terms vanish: Cov(X<sub>i</sub>, X<sub>j</sub>) = 0.
+          Thus, variance grows <em>linearly</em> with sample size: <strong>Var(S<sub>n</sub>) = n&sigma;<sup>2</sup></strong>.
+        </li>
+        <li>
+          <strong>Square-Root Scaling of Standard Deviation:</strong>
+          Because standard deviation is the square root of variance, the natural scale of random fluctuation in the sum S<sub>n</sub> is
+          <strong>SD(S<sub>n</sub>) = &radic;(n&sigma;<sup>2</sup>) = &sigma;&radic;n</strong>. Dividing S<sub>n</sub> by n to form the sample mean
+          scales the variance by 1/n<sup>2</sup>, yielding <strong>Var(X&#772;<sub>n</sub>) = (n&sigma;<sup>2</sup>) / n<sup>2</sup> = &sigma;<sup>2</sup> / n</strong>,
+          and therefore <strong>SE(X&#772;<sub>n</sub>) = &sigma; / &radic;n</strong>.
+        </li>
+        <li>
+          <strong>Non-Degenerate Normalization &amp; Statistical Inference:</strong>
+          In the CLT, multiplying (X&#772;<sub>n</sub> &minus; &mu;) by &radic;n stabilizes the variance at a constant, non-zero value:
+          Var(&radic;n (X&#772;<sub>n</sub> &minus; &mu;)) = n &middot; (&sigma;<sup>2</sup> / n) = &sigma;<sup>2</sup>. If we scaled by n<sup>&alpha;</sup> with &alpha; &lt; 1/2,
+          the variance would vanish to 0 (degenerate limit); if &alpha; &gt; 1/2, the variance would diverge to &infin;. In statistical inference, this
+          <strong>O(n<sup>&minus;1/2</sup>)</strong> rate explains why standard errors shrink at rate 1/&radic;n: cutting a confidence interval's margin
+          of error in half requires <strong>four times (4&times;)</strong> as much data. (By contrast, if positive correlation &rho; &gt; 0 persists across all
+          pairs, Var(X&#772;<sub>n</sub>) approaches &rho;&sigma;<sup>2</sup> &gt; 0, breaking the &radic;n rate.)
+        </li>
+      </ol>
+    </div>
+
+    <!-- PART 2: CONDITIONAL PROBABILITY & BAYESIAN INFERENCE -->
+    <div class="card">
+      <div class="exercise-badge">Part 2: Conditional Probability, Bayes' Theorem &amp; Statistical Inference</div>
+
+      <h2>1. Conditional Probability &amp; Bayes' Theorem</h2>
+      <p>
+        <strong>Conditional probability</strong> quantifies the likelihood of an event A given that another event B has already occurred
+        (with P(B) &gt; 0). By restricting the sample space from &Omega; to the conditioning event B, we renormalize probabilities so that
+        probabilities within B sum to 1:
+      </p>
+
+      <div class="formula-box">
+        Conditional Probability:  P(A | B) = P(A &cap; B) / P(B)     &rArr;     Multiplication Rule:  P(A &cap; B) = P(B | A) &middot; P(A)
+      </div>
+
+      <p>
+        In <strong>probability theory</strong>, conditional probability is used deductively: given a known data-generating model P(Data | Parameter),
+        we compute the probability of observing specific outcomes. In <strong>statistical inference</strong>, we face the inverse problem: we observe
+        the data and want to infer the unknown state of nature or parameter &theta;. <strong>Bayes' Theorem</strong> inverts the conditioning direction
+        by equating P(&theta; &cap; Data) = P(Data &cap; &theta;):
+      </p>
+
+      <div class="formula-box">
+        Discrete Form:    P(&theta;<sub>i</sub> | D) = [ P(D | &theta;<sub>i</sub>) &middot; P(&theta;<sub>i</sub>) ] / &Sigma;<sub>j</sub> P(D | &theta;<sub>j</sub>) &middot; P(&theta;<sub>j</sub>)<br />
+        Continuous Form:  &pi;(&theta; | y) = [ L(&theta;; y) &middot; &pi;(&theta;) ] / &int;<sub>&Theta;</sub> L(u; y) &middot; &pi;(u) du   &prop;   L(&theta;; y) &middot; &pi;(&theta;)
+      </div>
+
+      <h2>2. The Three Pillars of Bayesian Inference &amp; Belief Updating</h2>
+      <p>
+        Bayesian inference treats unknown parameters &theta; as random variables equipped with probability distributions that express
+        epistemic uncertainty. Bayes' Theorem acts as a mathematically coherent learning rule connecting three components:
+      </p>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Component</th>
+            <th>Notation</th>
+            <th>Role in Bayesian Inference</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Prior Probability</strong></td>
+            <td>&pi;(&theta;) or P(H)</td>
+            <td>Represents initial beliefs, domain expertise, or structural constraints about &theta; <em>before</em> observing the current dataset y.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Likelihood Function</strong></td>
+            <td>L(&theta;; y) = p(y | &theta;)</td>
+            <td>Evaluates how plausible the observed data y are across candidate values of &theta;. It is the sole channel through which sample data enter inference.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Posterior Probability</strong></td>
+            <td>&pi;(&theta; | y) or P(H | D)</td>
+            <td>The updated probability distribution over &theta; <em>after</em> combining prior knowledge with empirical evidence, normalized by the marginal likelihood p(y).</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p>
+        <strong>Why Sequential Updating Is Central to Bayesian Statistics:</strong>
+        Because the posterior distribution &pi;(&theta; | y<sub>1</sub>) is a valid probability distribution over &theta;, it naturally becomes the
+        <strong>new prior</strong> when a second batch of independent data y<sub>2</sub> arrives:
+        &pi;(&theta; | y<sub>1</sub>, y<sub>2</sub>) &prop; p(y<sub>2</sub> | &theta;) &middot; &pi;(&theta; | y<sub>1</sub>) &prop; p(y<sub>2</sub> | &theta;) p(y<sub>1</sub> | &theta;) &pi;(&theta;).
+        Whether data are processed sequentially one observation at a time or in a single batch, the final posterior is identical. As sample size
+        n grows, the likelihood sharpens around the true parameter &theta;<sub>0</sub> (via the Bernstein&ndash;von Mises theorem), gradually overwhelming
+        the prior and converging toward objective empirical truth.
+      </p>
+
+      <h2>3. Worked Examples of Priors and Likelihoods</h2>
+      <div class="example-grid">
+        <div class="example-box">
+          <h4>Example A: Medical Diagnostic Testing (Discrete Bayes)</h4>
+          <p>
+            Suppose a rare disease has a baseline prevalence (<strong>Prior</strong>) of P(D) = 0.005 (0.5%). A diagnostic test has 98% sensitivity
+            P(+ | D) = 0.98 and 95% specificity, meaning a false-positive rate (<strong>Likelihood under H<sub>0</sub></strong>) of P(+ | &not;D) = 0.05.
+          </p>
+          <div class="formula-box">
+            P(+) = (0.98 &times; 0.005) + (0.05 &times; 0.995) = 0.0049 + 0.04975 = 0.05465<br />
+            P(D | +) = 0.0049 / 0.05465 &approx; 0.0897  (8.97% Posterior Probability)
+          </div>
+          <p>
+            <strong>Conclusion:</strong> Even after a positive test with 98% sensitivity, the posterior probability of having the disease is only ~9.0%
+            because the low prior prevalence (0.5%) means false positives from the 99.5% healthy population outnumber true positives.
+          </p>
+        </div>
+
+        <div class="example-box">
+          <h4>Example B: Estimating Conversion Rate with Beta&ndash;Binomial Conjugacy (Continuous Bayes)</h4>
+          <p>
+            Suppose we estimate a website's unknown click-through probability &theta; &isin; (0, 1). Based on historical campaigns averaging 20%,
+            we specify a moderately informative conjugate <strong>Prior</strong> &theta; ~ Beta(&alpha; = 2, &beta; = 8), which has prior mean
+            2 / (2 + 8) = 0.20 (equivalent to 10 pseudo-observations). We then observe n = 40 visitors with k = 14 clicks, giving a
+            <strong>Binomial Likelihood</strong> L(&theta;; k) &prop; &theta;<sup>14</sup> (1 &minus; &theta;)<sup>26</sup>.
+          </p>
+          <div class="formula-box">
+            Posterior:  &theta; | k ~ Beta(&alpha; + k, &beta; + n &minus; k) = Beta(2 + 14, 8 + 26) = Beta(16, 34)<br />
+            Posterior Mean:  E[&theta; | k] = 16 / (16 + 34) = 0.32   (vs. Sample MLE = 14 / 40 = 0.35)
+          </div>
+          <p>
+            <strong>Conclusion:</strong> The posterior mean (0.32) is a precision-weighted compromise between the prior mean (0.20, weight 10/50)
+            and the sample MLE (0.35, weight 40/50), naturally regularizing noisy small-sample estimates toward realistic bounds.
+          </p>
+        </div>
+      </div>
+
+      <h2>4. Applications, Advantages, Limitations &amp; Impact on Conclusions</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Dimension</th>
+            <th>Applications &amp; Advantages</th>
+            <th>Limitations &amp; Influence on Conclusions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Key Applications</strong></td>
+            <td>Clinical trial adaptive designs, A/B testing with early stopping, spam/fraud filtering, hierarchical multilevel modeling, and machine learning regularization (MAP estimation corresponds to L2/L1 penalties).</td>
+            <td>High-dimensional models often lack closed-form conjugate posteriors, requiring computationally intensive Markov Chain Monte Carlo (MCMC) or Variational Inference approximations.</td>
+          </tr>
+          <tr>
+            <td><strong>Interpretability &amp; Uncertainty</strong></td>
+            <td>Produces direct probability statements about parameters (e.g., "95% credible interval contains &theta; with probability 0.95") and propagates full uncertainty into predictions via the posterior predictive distribution.</td>
+            <td>Frequentist confidence intervals instead describe long-run coverage across repeated hypothetical samples, which practitioners frequently misinterpret as Bayesian credible intervals.</td>
+          </tr>
+          <tr>
+            <td><strong>Role of the Prior</strong></td>
+            <td>Weakly informative priors stabilize estimation in small samples, prevent boundary collapse (e.g., 0% or 100% estimates), and incorporate genuine scientific or historical knowledge.</td>
+            <td><strong>Prior Sensitivity:</strong> When sample sizes are small or likelihoods are flat, poorly chosen or overly dogmatic priors can heavily bias conclusions. Sensitivity analyses across multiple priors are essential.</td>
+          </tr>
+          <tr>
+            <td><strong>Role of the Likelihood</strong></td>
+            <td>Respects the Likelihood Principle: inference depends only on the observed data and model specification, making sequential monitoring valid without p-value inflation adjustments.</td>
+            <td><strong>Model Misspecification:</strong> If the assumed likelihood family (e.g., assuming Gaussian errors when tails are heavy) is wrong, the posterior can concentrate tightly around a misleading pseudo-true parameter.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+
+</body>
+</html>
