@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics Homework Report</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.65;
+            color: #1e293b;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 24px;
+            background-color: #f3f4f6;
+        }
+        header {
+            background-color: #111827;
+            color: #ffffff;
+            padding: 36px 32px;
+            border-radius: 10px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+        header h1 {
+            margin: 0 0 10px 0;
+            font-size: 2.1em;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+        header p {
+            margin: 0 0 22px 0;
+            color: #cbd5e1;
+            font-size: 1.05em;
+        }
+        .repo-btn {
+            display: inline-block;
+            background-color: #2563eb;
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+        .repo-btn:hover {
+            background-color: #1d4ed8;
+        }
+        section {
+            background: #ffffff;
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            border-radius: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+        }
+        h2 {
+            color: #0f172a;
+            border-bottom: 2px solid #2563eb;
+            padding-bottom: 8px;
+            margin-top: 0;
+            font-size: 1.4em;
+        }
+        h3 {
+            color: #1d4ed8;
+            margin-top: 22px;
+            font-size: 1.15em;
+        }
+        .math-block {
+            background-color: #f8fafc;
+            border-left: 4px solid #2563eb;
+            padding: 14px 18px;
+            margin: 16px 0;
+            overflow-x: auto;
+            font-family: "Cambria Math", "Times New Roman", serif;
+            font-size: 1.05em;
+        }
+        .math-block p {
+            margin: 6px 0;
+        }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .result-card {
+            background: #eff6ff;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #bfdbfe;
+        }
+        .result-card strong {
+            display: block;
+            color: #0f172a;
+            margin-bottom: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            text-align: center;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: 600;
+        }
+        ul, ol {
+            padding-left: 22px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .note-box {
+            background-color: #fffbeb;
+            border-left: 4px solid #d97706;
+            padding: 12px 16px;
+            margin: 16px 0;
+            border-radius: 4px;
+            font-size: 0.96em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Statistics Homework Report</h1>
+    <p>Author: Burnea Andrei</p>
+    <a class="repo-btn" href="https://github.com/Halecu/Homework" target="_blank" rel="noopener noreferrer">View on GitHub Repository</a>
+</header>
+
+<section>
+    <h2>1. Concept of Correlation and Relationship with Regression</h2>
+    <p>
+        <strong>Correlation</strong> measures the strength and direction of a linear relationship between two quantitative variables, <em>X</em> and <em>Y</em>. While covariance captures how two variables vary together, its magnitude depends directly on the measurement units of <em>X</em> and <em>Y</em>. By dividing covariance by the product of the two standard deviations, the Pearson correlation coefficient <em>r</em> removes scale dependency and produces a standardized index of linear co-movement.
+    </p>
+    <div class="math-block">
+        <p>r = Cov(X, Y) / (s<sub>X</sub> &middot; s<sub>Y</sub>) = &Sigma;(x<sub>i</sub> &minus; x&#772;)(y<sub>i</sub> &minus; y&#772;) / &radic;[ &Sigma;(x<sub>i</sub> &minus; x&#772;)<sup>2</sup> &middot; &Sigma;(y<sub>i</sub> &minus; y&#772;)<sup>2</sup> ]</p>
+        <p>Population counterpart: &rho;<sub>XY</sub> = Cov(X, Y) / (&sigma;<sub>X</sub> &middot; &sigma;<sub>Y</sub>) = E[(X &minus; &mu;<sub>X</sub>)(Y &minus; &mu;<sub>Y</sub>)] / (&sigma;<sub>X</sub> &middot; &sigma;<sub>Y</sub>)</p>
+    </div>
+    <p>
+        Key mathematical and statistical properties of the correlation coefficient include:
+    </p>
+    <ul>
+        <li><strong>Range and Bounds:</strong> By the Cauchy&ndash;Schwarz inequality, &minus;1 &le; <em>r</em> &le; 1 always holds for any bivariate dataset with non-zero variance in both variables.</li>
+        <li><strong>Sign and Magnitude:</strong> A value near +1 indicates a strong positive linear trend (higher values of <em>X</em> tend to pair with higher values of <em>Y</em>); a value near &minus;1 indicates a strong negative linear trend (higher values of <em>X</em> tend to pair with lower values of <em>Y</em>); <em>r</em> = 0 indicates no linear correlation.</li>
+        <li><strong>Exact Linear Alignment:</strong> <em>r</em> = +1 or <em>r</em> = &minus;1 occurs if and only if all data points (x<sub>i</sub>, y<sub>i</sub>) lie strictly along a single straight line with positive or negative slope, respectively.</li>
+        <li><strong>Symmetry:</strong> Pearson correlation is symmetric in <em>X</em> and <em>Y</em> (<em>r<sub>XY</sub></em> = <em>r<sub>YX</sub></em>) and treats both variables on equal footing rather than designating one as input and one as output.</li>
+        <li><strong>Invariance to Linear Transformations:</strong> If we define U = &alpha;<sub>1</sub> + &beta;<sub>1</sub>X and V = &alpha;<sub>2</sub> + &beta;<sub>2</sub>Y with &beta;<sub>1</sub> &gt; 0 and &beta;<sub>2</sub> &gt; 0, then <em>r<sub>UV</sub></em> = <em>r<sub>XY</sub></em>. If &beta;<sub>1</sub> and &beta;<sub>2</sub> have opposite signs, the sign of <em>r</em> flips while |<em>r</em>| stays the same.</li>
+    </ul>
+
+    <h3>Relationship with Linear Regression</h3>
+    <p>
+        Whereas correlation is a single symmetric measure of linear strength, <strong>linear regression</strong> is directional and predictive: it fits a line to predict one variable from the other by minimizing squared prediction errors. Because vertical errors (in <em>Y</em>) and horizontal errors (in <em>X</em>) measure distances along different axes, two distinct least-squares regression lines arise whenever |<em>r</em>| &lt; 1:
+    </p>
+    <ul>
+        <li><strong>Regression line of Y on X:</strong> y&#770; = a<sub>Y|X</sub> + b<sub>Y|X</sub>x, obtained by minimizing the sum of squared vertical residuals &Sigma;(y<sub>i</sub> &minus; y&#770;<sub>i</sub>)<sup>2</sup>.</li>
+        <li><strong>Regression line of X on Y:</strong> x&#770; = a<sub>X|Y</sub> + b<sub>X|Y</sub>y, obtained by minimizing the sum of squared horizontal residuals &Sigma;(x<sub>i</sub> &minus; x&#770;<sub>i</sub>)<sup>2</sup>.</li>
+    </ul>
+    <p>
+        Both regression lines intersect at the sample centroid (x&#772;, y&#772;), and each regression slope is directly proportional to the correlation coefficient <em>r</em>:
+    </p>
+    <div class="math-block">
+        <p>b<sub>Y|X</sub> = r &middot; (s<sub>Y</sub> / s<sub>X</sub>) &nbsp;&nbsp;&nbsp;&nbsp;and&nbsp;&nbsp;&nbsp;&nbsp; b<sub>X|Y</sub> = r &middot; (s<sub>X</sub> / s<sub>Y</sub>)</p>
+    </div>
+    <p>
+        Notice how b<sub>Y|X</sub> and b<sub>X|Y</sub> are generally <em>not</em> reciprocals of each other (b<sub>X|Y</sub> &ne; 1 / b<sub>Y|X</sub>) unless |<em>r</em>| = 1. Instead, taking the product of the two regression slopes gives:
+    </p>
+    <div class="math-block">
+        <p>b<sub>Y|X</sub> &middot; b<sub>X|Y</sub> = [ r &middot; (s<sub>Y</sub> / s<sub>X</sub>) ] &middot; [ r &middot; (s<sub>X</sub> / s<sub>Y</sub>) ] = r<sup>2</sup></p>
+        <p>r = sgn(b<sub>Y|X</sub>) &middot; &radic;(b<sub>Y|X</sub> &middot; b<sub>X|Y</sub>) = sgn(b<sub>X|Y</sub>) &middot; &radic;(b<sub>Y|X</sub> &middot; b<sub>X|Y</sub>)</p>
+    </div>
+    <p>
+        This shows explicitly that the correlation coefficient <em>r</em> is equal to the <strong>geometric average</strong> of the two regression coefficients (with the common sign of the slopes, since b<sub>Y|X</sub> and b<sub>X|Y</sub> share the same sign). Furthermore, the squared correlation <em>r</em><sup>2</sup> equals the fraction of variance in <em>Y</em> explained by <em>X</em> (and identically the fraction of variance in <em>X</em> explained by <em>Y</em>).
+    </p>
+</section>
+
+<section>
+    <h2>2. Analytical Solution for Regression Parameters a and b</h2>
+    <p>
+        Consider <em>n</em> paired observations {(x<sub>i</sub>, y<sub>i</sub>)}<sub>i=1..n</sub> where <em>X</em> is not constant. For a candidate linear equation y&#770;<sub>i</sub> = <em>a</em> + <em>bx<sub>i</sub></em>, the residual for observation <em>i</em> is e<sub>i</sub> = y<sub>i</sub> &minus; y&#770;<sub>i</sub> = y<sub>i</sub> &minus; <em>a</em> &minus; <em>bx<sub>i</sub></em>. Under the <strong>Ordinary Least Squares (OLS)</strong> criterion, we choose <em>a</em> and <em>b</em> to minimize the sum of squared residuals:
+    </p>
+    <div class="math-block">
+        <p>S(a, b) = &Sigma;<sub>i=1..n</sub> e<sub>i</sub><sup>2</sup> = &Sigma;<sub>i=1..n</sub> (y<sub>i</sub> &minus; a &minus; b x<sub>i</sub>)<sup>2</sup></p>
+    </div>
+    <p>
+        Because <em>S(a, b)</em> is convex and smooth in <em>a</em> and <em>b</em>, a stationary point satisfies &part;S/&part;a = 0 and &part;S/&part;b = 0. Applying the chain rule to each term in the sum:
+    </p>
+    <div class="math-block">
+        <p>&part;S / &part;a = &Sigma;<sub>i=1..n</sub> 2(y<sub>i</sub> &minus; a &minus; b x<sub>i</sub>)(&minus;1) = &minus;2 &Sigma;<sub>i=1..n</sub> (y<sub>i</sub> &minus; a &minus; b x<sub>i</sub>) = 0</p>
+        <p>&part;S / &part;b = &Sigma;<sub>i=1..n</sub> 2(y<sub>i</sub> &minus; a &minus; b x<sub>i</sub>)(&minus;x<sub>i</sub>) = &minus;2 &Sigma;<sub>i=1..n</sub> x<sub>i</sub>(y<sub>i</sub> &minus; a &minus; b x<sub>i</sub>) = 0</p>
+    </div>
+    <p>
+        Dividing each equation by &minus;2 and distributing the summations yields the two <strong>normal equations</strong>:
+    </p>
+    <div class="math-block">
+        <p>(1) &nbsp; &Sigma;y<sub>i</sub> = n&middot;a + b&Sigma;x<sub>i</sub></p>
+        <p>(2) &nbsp; &Sigma;x<sub>i</sub>y<sub>i</sub> = a&Sigma;x<sub>i</sub> + b&Sigma;x<sub>i</sub><sup>2</sup></p>
+    </div>
+    <p>
+        <strong>Step 1 &mdash; Solving for the intercept a:</strong> Divide normal equation (1) by <em>n</em> and substitute x&#772; = (&Sigma;x<sub>i</sub>)/<em>n</em> and y&#772; = (&Sigma;y<sub>i</sub>)/<em>n</em>:
+    </p>
+    <div class="math-block">
+        <p>y&#772; = a + b&middot;x&#772; &nbsp;&nbsp;&rArr;&nbsp;&nbsp; a = y&#772; &minus; b&middot;x&#772;</p>
+    </div>
+    <p>
+        <strong>Step 2 &mdash; Solving for the slope b:</strong> Substitute <em>a</em> = y&#772; &minus; b&middot;x&#772; and &Sigma;x<sub>i</sub> = <em>n</em>&middot;x&#772; into normal equation (2):
+    </p>
+    <div class="math-block">
+        <p>&Sigma;x<sub>i</sub>y<sub>i</sub> = (y&#772; &minus; b&middot;x&#772;)(n&middot;x&#772;) + b&Sigma;x<sub>i</sub><sup>2</sup></p>
+        <p>&Sigma;x<sub>i</sub>y<sub>i</sub> = n&middot;x&#772;&middot;y&#772; &minus; b&middot;n&middot;x&#772;<sup>2</sup> + b&Sigma;x<sub>i</sub><sup>2</sup></p>
+        <p>&Sigma;x<sub>i</sub>y<sub>i</sub> &minus; n&middot;x&#772;&middot;y&#772; = b(&Sigma;x<sub>i</sub><sup>2</sup> &minus; n&middot;x&#772;<sup>2</sup>)</p>
+    </div>
+    <p>
+        Using the identities &Sigma;(x<sub>i</sub> &minus; x&#772;)(y<sub>i</sub> &minus; y&#772;) = &Sigma;x<sub>i</sub>y<sub>i</sub> &minus; <em>n</em>&middot;x&#772;&middot;y&#772; and &Sigma;(x<sub>i</sub> &minus; x&#772;)<sup>2</sup> = &Sigma;x<sub>i</sub><sup>2</sup> &minus; <em>n</em>&middot;x&#772;<sup>2</sup>, we obtain the closed-form OLS estimators for the regression of <em>Y</em> on <em>X</em>:
+    </p>
+    <div class="math-block">
+        <p>b<sub>Y|X</sub> = &Sigma;(x<sub>i</sub> &minus; x&#772;)(y<sub>i</sub> &minus; y&#772;) / &Sigma;(x<sub>i</sub> &minus; x&#772;)<sup>2</sup> = Cov(X, Y) / Var(X)</p>
+        <p>a<sub>Y|X</sub> = y&#772; &minus; b<sub>Y|X</sub>&middot;x&#772;</p>
+    </div>
+    <p>
+        <strong>Step 3 &mdash; Regression of X on Y by symmetry:</strong> Minimizing horizontal squared errors &Sigma;(x<sub>i</sub> &minus; a<sub>X|Y</sub> &minus; b<sub>X|Y</sub>y<sub>i</sub>)<sup>2</sup> for x&#770; = a<sub>X|Y</sub> + b<sub>X|Y</sub>y follows the exact same steps with <em>X</em> and <em>Y</em> interchanged:
+    </p>
+    <div class="math-block">
+        <p>b<sub>X|Y</sub> = &Sigma;(x<sub>i</sub> &minus; x&#772;)(y<sub>i</sub> &minus; y&#772;) / &Sigma;(y<sub>i</sub> &minus; y&#772;)<sup>2</sup> = Cov(X, Y) / Var(Y)</p>
+        <p>a<sub>X|Y</sub> = x&#772; &minus; b<sub>X|Y</sub>&middot;y&#772;</p>
+    </div>
+</section>
+
+<section>
+    <h2>3. Proof: Independence Implies Uncorrelation</h2>
+    <p>
+        <strong>Theorem:</strong> Let <em>X</em> and <em>Y</em> be two random variables with finite variances (which also implies finite expectations <em>E[X]</em> and <em>E[Y]</em>). If <em>X</em> and <em>Y</em> are statistically independent, then they are uncorrelated: Cov(X, Y) = 0 and &rho;<sub>XY</sub> = 0.
+    </p>
+
+    <h3>Case A: Continuous Random Variables</h3>
+    <p>
+        Suppose (<em>X</em>, <em>Y</em>) has joint probability density function <em>f<sub>X,Y</sub>(x, y)</em> and marginal density functions <em>f<sub>X</sub>(x)</em> and <em>f<sub>Y</sub>(y)</em>. Statistical independence means that for all (x, y) &isin; &#8477;<sup>2</sup>:
+    </p>
+    <div class="math-block">
+        <p>f<sub>X,Y</sub>(x, y) = f<sub>X</sub>(x) &middot; f<sub>Y</sub>(y)</p>
+    </div>
+    <p>
+        Computing the expectation of the product <em>XY</em> via the double integral over &#8477;<sup>2</sup>:
+    </p>
+    <div class="math-block">
+        <p>E[XY] = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> x &middot; y &middot; f<sub>X,Y</sub>(x, y) dx dy</p>
+        <p>E[XY] = &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> x &middot; y &middot; f<sub>X</sub>(x) &middot; f<sub>Y</sub>(y) dx dy</p>
+    </div>
+    <p>
+        Since <em>X</em> and <em>Y</em> have finite expectations, Fubini's theorem allows factoring the double integral into the product of two separate single integrals:
+    </p>
+    <div class="math-block">
+        <p>E[XY] = ( &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> x &middot; f<sub>X</sub>(x) dx ) &middot; ( &int;<sub>&minus;&infin;</sub><sup>&infin;</sup> y &middot; f<sub>Y</sub>(y) dy ) = E[X] &middot; E[Y]</p>
+    </div>
+
+    <h3>Case B: Discrete Random Variables</h3>
+    <p>
+        If <em>X</em> and <em>Y</em> are discrete with joint probability mass function <em>p<sub>X,Y</sub>(x, y) = P(X = x, Y = y)</em> and marginal PMFs <em>p<sub>X</sub>(x)</em> and <em>p<sub>Y</sub>(y)</em>, independence implies <em>p<sub>X,Y</sub>(x, y) = p<sub>X</sub>(x)p<sub>Y</sub>(y)</em> for every pair (<em>x</em>, <em>y</em>):
+    </p>
+    <div class="math-block">
+        <p>E[XY] = &Sigma;<sub>x</sub> &Sigma;<sub>y</sub> x &middot; y &middot; p<sub>X,Y</sub>(x, y) = &Sigma;<sub>x</sub> &Sigma;<sub>y</sub> x &middot; y &middot; p<sub>X</sub>(x) &middot; p<sub>Y</sub>(y) = ( &Sigma;<sub>x</sub> x &middot; p<sub>X</sub>(x) ) &middot; ( &Sigma;<sub>y</sub> y &middot; p<sub>Y</sub>(y) ) = E[X] &middot; E[Y]</p>
+    </div>
+
+    <h3>Conclusion for Covariance and Correlation</h3>
+    <p>
+        In both cases, E[XY] = E[X]E[Y]. Expanding the definition of covariance by linearity of expectation gives:
+    </p>
+    <div class="math-block">
+        <p>Cov(X, Y) = E[(X &minus; E[X])(Y &minus; E[Y])]</p>
+        <p>Cov(X, Y) = E[XY &minus; X&middot;E[Y] &minus; E[X]&middot;Y + E[X]E[Y]]</p>
+        <p>Cov(X, Y) = E[XY] &minus; E[X]E[Y] &minus; E[X]E[Y] + E[X]E[Y] = E[XY] &minus; E[X]E[Y]</p>
+        <p>Cov(X, Y) = E[X]E[Y] &minus; E[X]E[Y] = 0</p>
+    </div>
+    <p>
+        When &sigma;<sub>X</sub> &gt; 0 and &sigma;<sub>Y</sub> &gt; 0, the correlation coefficient is therefore:
+    </p>
+    <div class="math-block">
+        <p>&rho;<sub>XY</sub> = Cov(X, Y) / (&sigma;<sub>X</sub> &middot; &sigma;<sub>Y</sub>) = 0 / (&sigma;<sub>X</sub> &middot; &sigma;<sub>Y</sub>) = 0 &nbsp;&nbsp;&#9632;</p>
+    </div>
+    <div class="note-box">
+        <strong>Converse Warning:</strong> Uncorrelation (&rho;<sub>XY</sub> = 0) does <em>not</em> imply independence. For example, if <em>X</em> is uniform on [&minus;1, 1] and <em>Y = X<sup>2</sup></em>, then <em>Y</em> is completely determined by <em>X</em>, yet E[X] = 0 and E[XY] = E[X<sup>3</sup>] = 0, so Cov(X, Y) = 0.
+    </div>
+</section>
+
+<section>
+    <h2>4. Worked Dataset: Both Regression Lines &amp; Geometric Average Check</h2>
+    <p>
+        Consider a dataset of <em>n</em> = 7 paired observations of two variables <em>X</em> and <em>Y</em>:
+    </p>
+    <table>
+        <thead>
+            <tr>
+                <th>Index (i)</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+                <th>6</th>
+                <th>7</th>
+                <th>Sum / Mean</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>x<sub>i</sub></strong></td>
+                <td>10</td>
+                <td>20</td>
+                <td>30</td>
+                <td>40</td>
+                <td>50</td>
+                <td>60</td>
+                <td>70</td>
+                <td>&Sigma;x<sub>i</sub> = 280 &nbsp;|&nbsp; x&#772; = 40.0000</td>
+            </tr>
+            <tr>
+                <td><strong>y<sub>i</sub></strong></td>
+                <td>14</td>
+                <td>28</td>
+                <td>35</td>
+                <td>52</td>
+                <td>58</td>
+                <td>75</td>
+                <td>82</td>
+                <td>&Sigma;y<sub>i</sub> = 344 &nbsp;|&nbsp; y&#772; = 49.1429</td>
+            </tr>
+            <tr>
+                <td><strong>(x<sub>i</sub> &minus; x&#772;)<sup>2</sup></strong></td>
+                <td>900</td>
+                <td>400</td>
+                <td>100</td>
+                <td>0</td>
+                <td>100</td>
+                <td>400</td>
+                <td>900</td>
+                <td>S<sub>xx</sub> = 2800.0000</td>
+            </tr>
+            <tr>
+                <td><strong>(y<sub>i</sub> &minus; y&#772;)<sup>2</sup></strong></td>
+                <td>1235.1020</td>
+                <td>447.0204</td>
+                <td>200.0204</td>
+                <td>8.1633</td>
+                <td>78.4490</td>
+                <td>668.5918</td>
+                <td>1079.5918</td>
+                <td>S<sub>yy</sub> = 3716.9388</td>
+            </tr>
+            <tr>
+                <td><strong>(x<sub>i</sub> &minus; x&#772;)(y<sub>i</sub> &minus; y&#772;)</strong></td>
+                <td>1054.2857</td>
+                <td>422.8571</td>
+                <td>141.4286</td>
+                <td>0.0000</td>
+                <td>88.5714</td>
+                <td>517.1429</td>
+                <td>985.7143</td>
+                <td>S<sub>xy</sub> = 3210.0000</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>Computing Both Regression Lines</h3>
+    <ul>
+        <li><strong>Regression of Y on X (y&#770; = a<sub>Y|X</sub> + b<sub>Y|X</sub>x):</strong>
+            b<sub>Y|X</sub> = S<sub>xy</sub> / S<sub>xx</sub> = 3210 / 2800 &approx; 1.146429, and a<sub>Y|X</sub> = y&#772; &minus; b<sub>Y|X</sub>&middot;x&#772; &approx; 49.142857 &minus; (1.146429 &times; 40) &approx; 3.285714. Thus, <strong>y&#770; = 3.2857 + 1.1464x</strong>.
+        </li>
+        <li><strong>Regression of X on Y (x&#770; = a<sub>X|Y</sub> + b<sub>X|Y</sub>y):</strong>
+            b<sub>X|Y</sub> = S<sub>xy</sub> / S<sub>yy</sub> &approx; 3210 / 3716.9388 &approx; 0.863614, and a<sub>X|Y</sub> = x&#772; &minus; b<sub>X|Y</sub>&middot;y&#772; &approx; 40 &minus; (0.863614 &times; 49.142857) &approx; &minus;2.440417. Thus, <strong>x&#770; = &minus;2.4404 + 0.8636y</strong>.
+        </li>
+    </ul>
+
+    <h3>Verifying r Equals the Geometric Average of the Regression Coefficients</h3>
+    <ul>
+        <li><strong>Direct Pearson correlation coefficient:</strong>
+            r = S<sub>xy</sub> / &radic;(S<sub>xx</sub> &middot; S<sub>yy</sub>) = 3210 / &radic;(2800 &times; 3716.9388) = 3210 / &radic;(10,407,428.5714) &approx; 3210 / 3226.0546 &approx; <strong>0.995023</strong>.
+        </li>
+        <li><strong>Geometric average of b<sub>Y|X</sub> and b<sub>X|Y</sub>:</strong>
+            Since both slopes are positive, &radic;(b<sub>Y|X</sub> &middot; b<sub>X|Y</sub>) = &radic;(1.146429 &times; 0.863614) = &radic;(0.990072) &approx; <strong>0.995023</strong>.
+        </li>
+    </ul>
+
+    <div class="results-grid">
+        <div class="result-card">
+            <strong>Regression Line (Y on X)</strong>
+            y&#770; = 3.2857 + 1.1464x
+        </div>
+        <div class="result-card">
+            <strong>Regression Line (X on Y)</strong>
+            x&#770; = &minus;2.4404 + 0.8636y
+        </div>
+        <div class="result-card">
+            <strong>Direct Correlation (r)</strong>
+            r &approx; 0.995023
+        </div>
+        <div class="result-card">
+            <strong>Geometric Average Check</strong>
+            &radic;(b<sub>Y|X</sub> &middot; b<sub>X|Y</sub>) &approx; 0.995023 (Equal to r)
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
